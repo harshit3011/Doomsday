@@ -3,6 +3,8 @@
 An unofficial fan-made guide for catching up on the MCU before **Avengers: Doomsday** (December 18, 2026).
 Unofficial fan project. Not affiliated with Marvel or Disney.
 
+**Live site:** https://doomsday-prep-nine.vercel.app
+
 ## Stack
 React 19 + Vite + TypeScript, Tailwind CSS v4, React Router. No backend: all content lives in `src/data/`.
 
