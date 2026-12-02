@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+@import '@fontsource/anton';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Deep greens */
+  --color-void: #060b08;
+  --color-abyss: #0a140f;
+  --color-moss-900: #0f2219;
+  --color-moss-800: #163126;
+  --color-moss-700: #1f4535;
+  --color-moss-500: #3fae78;
+  --color-moss-300: #8fd9b3;
+
+  /* Iron greys */
+  --color-iron-100: #e4e9e6;
+  --color-iron-300: #b6c1bb;
+  --color-iron-400: #95a49c;
+  --color-iron-600: #56645c;
+  --color-iron-700: #36413b;
+  --color-iron-800: #1f2723;
+
+  /* The single accent */
+  --color-ember: #f0b44c;
+  --color-ember-soft: #f7cf86;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-void font-sans text-iron-100 antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgb(63 174 120 / 0.14), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgb(31 69 53 / 0.35), transparent 65%),
+      radial-gradient(700px 400px at 50% 110%, rgb(240 180 76 / 0.06), transparent 70%);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: rgb(240 180 76 / 0.35);
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-iron-700/60 bg-abyss/80 shadow-[0_0_0_1px_rgb(0_0_0/0.4),0_20px_40px_-24px_rgb(0_0_0/0.9)] backdrop-blur-sm;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.25em] text-moss-300 uppercase;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-ember text-void hover:bg-ember-soft;
+}
+@utility btn-ghost {
+  @apply btn border border-iron-600 text-iron-100 hover:border-moss-500 hover:bg-moss-900;
+}
+@utility badge {
+  @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-[0.7rem] font-semibold tracking-wider uppercase;
+}
+
+/* Countdown digit flip */
+@keyframes digit-in {
+  from {
+    transform: translateY(-40%);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.digit-anim {
+  animation: digit-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit {
+  animation: slow-spin 90s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+.spoiler-hidden {
+  filter: blur(9px);
+  user-select: none;
+  pointer-events: none;
+}
+.spoiler-transition {
+  transition: filter 350ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
